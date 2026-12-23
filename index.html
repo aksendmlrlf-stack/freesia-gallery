@@ -108,11 +108,12 @@ async function loadGallery() {
     if (!response.ok) throw new Error("GitHub 파일 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.");
     const files = await response.json();
     const images = files
-      .filter(file => file.type === "file" && /^K-\d+(?:-[^.]+)?\.(jpe?g|png|webp)$/i.test(file.name))
+      .filter(file => file.type === "file" && /\.(jpe?g|png|webp)$/i.test(file.name))
       .sort((a,b) => {
-        const na = Number(getWorkCode(a.name).slice(2));
-        const nb = Number(getWorkCode(b.name).slice(2));
-        return na - nb;
+        const na = Number(getWorkCode(a.name).slice(2)) || Number.MAX_SAFE_INTEGER;
+        const nb = Number(getWorkCode(b.name).slice(2)) || Number.MAX_SAFE_INTEGER;
+        if (na !== nb) return na - nb;
+        return a.name.localeCompare(b.name, "ko");
       });
     gallery.replaceChildren();
     if (!images.length) {
