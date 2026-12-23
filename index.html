@@ -1,24 +1,98 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="정구인 작가의 작품을 만나는 온라인 갤러리"><title>Freesia Gallery | 온라인 갤러리</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="정구인 작가의 작품을 만나는 온라인 갤러리">
+<title>Freesia Gallery | 온라인 갤러리</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f4ef;color:#292820;font-family:Arial,'Noto Sans KR',sans-serif}header{padding:22px 7%;border-bottom:1px solid #e4dfd5;display:flex;justify-content:space-between;align-items:center}header strong{font:22px Georgia,serif;letter-spacing:2px}header a{color:inherit;text-decoration:none;font-size:13px}.hero{text-align:center;padding:70px 20px 48px}.eyebrow{font-size:10px;letter-spacing:3px;color:#967b5b}.hero h1{font:normal clamp(32px,5vw,54px) Georgia,serif;margin:16px 0}.hero p{font-size:14px;color:#777}.wrap{width:min(980px,88%);margin:auto}.heading{margin:20px 0 24px}.heading h2{font:normal 30px Georgia,serif;margin:8px 0}.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:36px;align-items:center}.picture{aspect-ratio:3/4;background:linear-gradient(155deg,#68715e,#ded9c7 42%,#b4a47d 70%,#e6e0d2);display:grid;place-items:center;color:#fff;text-shadow:0 1px 4px #333;font:14px Georgia,serif;letter-spacing:2px}.info h3{font:normal 30px Georgia,serif;margin:8px 0}.info p{font-size:14px;line-height:1.9;color:#6c685f}.tag{font-size:11px;border:1px solid #d8cdbd;padding:5px 9px;color:#876b4c;display:inline-block}.meta{font-size:12px;color:#777;margin:14px 0}.price{font-weight:bold;margin:22px 0}.btn{display:inline-block;background:#292820;color:white;text-decoration:none;padding:12px 18px;font-size:12px;margin:4px 5px 4px 0}.btn.light{background:transparent;color:#292820;border:1px solid #292820}.about{text-align:center;border-top:1px solid #e4dfd5;margin-top:85px;padding:48px 10px}.about p{max-width:600px;margin:14px auto;color:#777;font-size:13px;line-height:1.9}footer{text-align:center;padding:22px;color:#888;font-size:10px;border-top:1px solid #e4dfd5}@media(max-width:650px){.art{grid-template-columns:1fr;gap:18px}.picture{max-height:560px}.info h3{font-size:25px}.hero{padding-top:48px}}
-</style></head><body>
+:root{--ink:#292820;--muted:#77736b;--line:#e5dfd5;--paper:#f8f6f1;--accent:#967b5b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,'Noto Sans KR',sans-serif}
+header{padding:22px 7%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
+header strong{font:22px Georgia,serif;letter-spacing:2px}
+header a{color:inherit;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:76px 20px 56px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--accent)}
+.hero h1{font:normal clamp(32px,5vw,54px) Georgia,serif;margin:16px 0}
+.hero p{font-size:14px;color:var(--muted);line-height:1.8}
+.wrap{width:min(1100px,88%);margin:auto}
+.heading{margin:8px 0 28px}
+.heading h2{font:normal 30px Georgia,serif;margin:8px 0}
+.heading p{font-size:13px;color:var(--muted);line-height:1.8}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 34px}
+.work-card{min-width:0}
+.art-image{display:block;aspect-ratio:4/5;background:#e9e4da;overflow:hidden}
+.art-image img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s}
+.art-image:hover img{transform:scale(1.025)}
+.info{padding:18px 2px 0}
+.tag{font-size:11px;border:1px solid #d8cdbd;padding:5px 9px;color:#876b4c;display:inline-block}
+.info h3{font:normal clamp(22px,3vw,28px) Georgia,serif;margin:13px 0 8px}
+.meta{font-size:12px;color:var(--muted);margin:10px 0}
+.info p{font-size:13px;line-height:1.9;color:#6c685f;margin:12px 0}
+.price{font-size:13px;font-weight:bold;margin:17px 0}
+.btn{display:inline-block;background:var(--ink);color:white;text-decoration:none;padding:12px 17px;font-size:12px;margin:3px 5px 3px 0}
+.btn.light{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.about{text-align:center;border-top:1px solid var(--line);margin-top:85px;padding:48px 10px}
+.about h2{font:normal 26px Georgia,serif}
+.about p{max-width:600px;margin:14px auto;color:var(--muted);font-size:13px;line-height:1.9}
+footer{text-align:center;padding:22px;color:#888;font-size:10px;border-top:1px solid var(--line)}
+@media(max-width:650px){header{padding:18px 6%}header strong{font-size:18px}.hero{padding:52px 18px 38px}.wrap{width:90%}.gallery{grid-template-columns:1fr;gap:38px}.art-image{aspect-ratio:4/5}.about{margin-top:60px}}
+</style>
+</head>
+<body>
 <header>
-  <a href="https://aksendmlrlf-stack.github.io/freesia-gallery/?utm_source=chatgpt.com"><strong>FREESIA GALLERY</strong></a>
+  <a href="./"><strong>FREESIA GALLERY</strong></a>
   <a href="#contact">작품 구매 문의</a>
 </header>
-  
-<section class="hero"><div class="eyebrow">ART · LIFE · INSPIRATION</div><h1>마음에 머무는 한 점의 그림</h1><p>작품이 전하는 이야기와 감성을 천천히 만나보세요.</p></section>
-<main class="wrap"><div class="heading"><div class="eyebrow">COLLECTION 001</div><h2>작품 갤러리</h2></div>
-<article class="art">
-  <div class="picture">
-    <img src="K-001.jpg"
-         alt="누가 바람이 되어 줄까? - 정구인"
-         style="width:100%;height:100%;object-fit:contain;"></div>
-  
-      <div class="info"><span class="tag">풍경 · 원화</span><h3>누가 바람이 되어 줄까?</h3>
-        <div class="meta">작가 : 정구인</div><p>바람이 스쳐 가는 풍경과 자연의 숨결을 담은 작품입니다. 작품의 크기와 재료, 세부 정보는 문의해 주세요.</p>
+
+<section class="hero">
+  <div class="eyebrow">ART · LIFE · INSPIRATION</div>
+  <h1>마음에 머무는 한 점의 그림</h1>
+  <p>작품이 전하는 이야기와 감성을 천천히 만나보세요.</p>
+</section>
+
+<main class="wrap">
+  <div class="heading">
+    <div class="eyebrow">THE COLLECTION</div>
+    <h2>작품 갤러리</h2>
+    <p>정구인 작가의 작품을 소개합니다.</p>
+  </div>
+
+  <section class="gallery">
+    <!-- 작품 추가 방법:
+         1) 그림 파일을 저장소에 업로드합니다. 예: K-002.jpg
+         2) 아래 work-card 블록을 복사해 붙여넣습니다.
+         3) 이미지 파일명, 작품명, 종류, 설명, 가격을 새 작품 정보로 바꿉니다.
+         4) 작품을 더 추가할 때마다 K-003.jpg, K-004.jpg처럼 파일명을 구분합니다.
+    -->
+    <article class="work-card">
+      <a class="art-image" href="K-001.jpg" target="_blank" rel="noopener">
+        <img src="K-001.jpg" alt="누가 바람이 되어 줄까? - 정구인" loading="lazy">
+      </a>
+      <div class="info">
+        <span class="tag">풍경 · 원화</span>
+        <h3>누가 바람이 되어 줄까?</h3>
+        <div class="meta">작가 : 정구인</div>
+        <p>바람이 스쳐 가는 풍경과 자연의 숨결을 담은 작품입니다. 작품의 크기와 재료, 세부 정보는 문의해 주세요.</p>
         <div class="price">가격 별도 문의</div>
-        <a class="btn" href="mailto:gallery@example.com?subject=%EB%88%84%EA%B0%80%20%EB%B0%94%EB%9E%8C%EC%9D%B4%20%EB%90%98%EC%96%B4%20%EC%A4%84%EA%B9%8C%3F%20%EA%B5%AC%EB%A7%A4%20%EB%AC%B8%EC%9D%98">이메일 구매 문의</a>
-        <a class="btn light" href="#contact">구매 안내</a></div></article>
-</main><section class="about" id="contact"><div class="eyebrow">CONTACT</div><h2 style="font:normal 28px Georgia,serif">정구인 - 010-6352-7279</h2><p>내가 아름답기 때문에 꽃이 아름답다고 알아 볼수있는게 아닐까 합니다.</p></section><footer>FREESIA GALLERY · 작품의 저작권은 작가에게 있습니다.</footer></body></html>
+        <a class="btn" href="tel:01063527279">전화로 구매 문의</a>
+        <a class="btn light" href="#contact">작가 소개</a>
+      </div>
+    </article>
+
+    <!-- 새 작품은 이 위치에 work-card 블록을 복사해 추가하세요. -->
+  </section>
+</main>
+
+<section class="about" id="contact">
+  <div class="eyebrow">CONTACT</div>
+  <h2>정구인</h2>
+  <p>작품 구매 및 전시 문의</p>
+  <p><a class="btn" href="tel:01063527279">010-6352-7279 전화 문의</a></p>
+  <p>내가 아름답기 때문에 꽃이 아름답다고 알아 볼수있는게 아닐까 합니다.</p>
+</section>
+<footer>FREESIA GALLERY · 작품의 저작권은 작가에게 있습니다.</footer>
+</body>
+</html>
