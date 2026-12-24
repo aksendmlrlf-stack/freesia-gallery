@@ -1,0 +1,26 @@
+{
+  "K-001.jpg": {
+    "title": "누가 바람이 되어 줄까?",
+    "category": "풍경 · 원화",
+    "description": "바람이 스쳐 가는 풍경과 자연의 숨결을 담은 작품입니다.",
+    "price": "가격 별도 문의",
+    "size": "",
+    "material": ""
+  },
+  "K-002.jpg": {
+    "title": "K-002 작품",
+    "category": "정구인 · 원화",
+    "description": "작품 설명을 여기에 입력하세요.",
+    "price": "가격 별도 문의",
+    "size": "",
+    "material": ""
+  },
+  "바람.jpg": {
+    "title": "바람",
+    "category": "정구인 · 원화",
+    "description": "작품 설명을 여기에 입력하세요.",
+    "price": "가격 별도 문의",
+    "size": "",
+    "material": ""
+  }
+}
