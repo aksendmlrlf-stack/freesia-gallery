@@ -46,26 +46,19 @@ const OWNER = "aksendmlrlf-stack";
 const REPO = "freesia-gallery";
 const BRANCH = "main";
 const gallery = document.getElementById("gallery");
-const knownWorks = {
-  "K-001": {
-    title: "누가 바람이 되어 줄까?",
-    category: "풍경 · 원화",
-    description: "바람이 스쳐 가는 풍경과 자연의 숨결을 담은 작품입니다. 작품의 크기와 재료, 세부 정보는 문의해 주세요."
-  }
-};
 function getWorkCode(filename) {
   return filename.match(/^(K-\d+)/i)?.[1]?.toUpperCase() || "";
 }
-function getTitle(filename, code) {
-  if (knownWorks[code]) return knownWorks[code].title;
+function getTitle(filename, code, details) {
+  if (details && details.title) return details.title;
   const withoutExt = filename.replace(/\.(jpe?g|png|webp)$/i, "");
   const title = withoutExt.replace(/^K-\d+-?/i, "").replace(/[-_]+/g, " ").trim();
-  return title || code;
+  return title || code || withoutExt;
 }
-function makeCard(file) {
+function makeCard(file, artworkDetails) {
   const code = getWorkCode(file.name);
-  const details = knownWorks[code] || {};
-  const title = getTitle(file.name, code);
+  const details = artworkDetails[file.name] || artworkDetails[code] || {};
+  const title = getTitle(file.name, code, details);
   const card = document.createElement("article");
   card.className = "work-card";
   const link = document.createElement("a");
@@ -89,15 +82,22 @@ function makeCard(file) {
   meta.className = "meta";
   meta.textContent = "작가 : 정구인";
   const description = document.createElement("p");
-  description.textContent = details.description || "정구인 작가의 작품입니다. 작품의 크기와 재료, 구매 가격은 전화로 문의해 주세요.";
+  description.textContent = details.description || "작품 설명을 준비 중입니다.";
   const price = document.createElement("div");
   price.className = "price";
-  price.textContent = "가격 별도 문의";
+  price.textContent = details.price || "가격 별도 문의";
   const contact = document.createElement("a");
   contact.className = "btn";
   contact.href = "tel:01063527279";
   contact.textContent = "전화로 구매 문의";
-  info.append(tag, heading, meta, description, price, contact);
+  if (details.size || details.material) {
+    const specs = document.createElement("div");
+    specs.className = "meta";
+    specs.textContent = [details.size, details.material].filter(Boolean).join(" · ");
+    info.append(tag, heading, meta, specs, description, price, contact);
+  } else {
+    info.append(tag, heading, meta, description, price, contact);
+  }
   card.append(link, info);
   return card;
 }
@@ -107,6 +107,13 @@ async function loadGallery() {
     const response = await fetch(url, {headers:{"Accept":"application/vnd.github+json"}});
     if (!response.ok) throw new Error("GitHub 파일 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.");
     const files = await response.json();
+    let artworkDetails = {};
+    try {
+      const detailResponse = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/artworks.json`);
+      if (detailResponse.ok) artworkDetails = await detailResponse.json();
+    } catch (detailError) {
+      console.warn("작품 설명 파일을 불러오지 못했습니다.", detailError);
+    }
     const images = files
       .filter(file => file.type === "file" && /\.(jpe?g|png|webp)$/i.test(file.name))
       .sort((a,b) => {
@@ -123,7 +130,7 @@ async function loadGallery() {
       gallery.appendChild(empty);
       return;
     }
-    images.forEach(file => gallery.appendChild(makeCard(file)));
+    images.forEach(file => gallery.appendChild(makeCard(file, artworkDetails)));
   } catch (error) {
     gallery.replaceChildren();
     const message = document.createElement("p");
